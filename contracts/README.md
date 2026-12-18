@@ -4,7 +4,7 @@ Python and JavaScript use the byte-identical `contracts/v1.json` fixture. Change
 
 ## Protocol and answers
 
-- Typed `decisions` and `system_one`/`systemOne` calls validate every requested answer: a nonempty model ID and usage object; no missing, duplicate or unexpected names; matching question kinds and candidate labels; finite, bounded probabilities; sum within absolute tolerance `1e-5` of one; bounded confidence and score. Unknown extra response fields remain compatible.
+- Typed `decisions` and `system_one`/`systemOne` calls validate every requested answer: a nonempty model ID and usage object; no missing, duplicate or unexpected names; matching question kinds and candidate labels; finite, bounded probabilities; sum within absolute tolerance `1e-5` of one; bounded confidence, score, and normalized `bbox` / `point` coordinates (`[x1, y1, x2, y2]` and `[x, y]` in `[0, 1]`). Unknown extra response fields remain compatible.
 - Public Decisions answers are returned in request order, even if a service sends them in another order. This makes tuple type inference safe.
 - Booleans and strings are distinct Choice values. Candidate order is meaningful. Ties choose the first candidate in request order.
 - Score is the expected **index**, not the most probable level. A bimodal distribution can have a middle expected score. SDKs never automatically choose business actions or human-review thresholds.

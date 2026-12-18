@@ -1,14 +1,16 @@
-# 0.5.1 — 2026-11-11
+# Changelog
+
+## 0.5.1 — 2026-11-11
 
 - `Valen.local("Valen-Team/...")` loads bundles from the Hugging Face cache with ONNX Runtime 1.31: the snapshot is mirrored as hard links in `valen-onnx/<revision>/` next to it, so every graph and its external weights sit in one real directory. Files are shared with the cache, so no extra disk space is used. Local directories load as before.
 
-# 0.5.0 — 2026-11-10
+## 0.5.0 — 2026-11-10
 
 - Run Valen-Decision-1.5 ONNX bundles with `Valen.local`: the compiler records the state prefix and question blocks, and the decision graph receives the block attention mask (`block_mask`) the model was trained with. Outputs match the native model; Valen-Decision-1.0 bundles run as before.
 - Add `bbox` questions: `Bbox` in typed requests, `BboxAnswer` with `bbox`, `point` and `confidence` in responses, for Decisions and SystemOne. Local inference answers them with the bundle's grounding graph; `Valen.remote` passes them through to servers that answer them.
 - A Noul rubric (`criteria` with `true` and `false`) is folded into the instructions for Valen-Decision-1.5, as in the native model.
 
-# 0.4.0 — 2026-10-31
+## 0.4.0 — 2026-10-31
 
 - Validate typed answers against request names, kinds, candidates and finite probability distributions. Raw `predict` remains available. Malformed responses previously accepted now fail explicitly.
 - Add total request budgets, Retry-After with jitter, stable timeout/response errors and metadata-only event hooks.
@@ -16,8 +18,6 @@
 - Add versioned cross-language protocol/formula fixtures and installed-package smoke tests.
 - Add native asynchronous LLM comparisons, optional probability normalization and provenance diagnostics. Missing token counts are unknown, not zero.
 - Support borrowed httpx clients without transferring ownership; improve missing-answer lookup errors.
-
-# Changelog
 
 ## 0.3.1 — 2026-10-29
 
