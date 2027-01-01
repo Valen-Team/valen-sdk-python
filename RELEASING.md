@@ -18,4 +18,4 @@ Pushing a `vX.Y.Z` tag runs `.github/workflows/publish.yml`, which builds that t
 
 Query `https://pypi.org/pypi/valen-sdk/VERSION/json`; check the actual version, file inventory and SHA256. Install the small wheel in isolation with model extras disabled, then run contract tests. Reuse cached model assets for real inference checks. Update the README, release notes and website only after registry publication is verified.
 
-The JavaScript SDK is independently published on npm as `@valen-team/sdk` (currently `0.4.0`); see the JavaScript repository's RELEASING.md.
+For `@valen-team/sdk` on npm, see the [JavaScript SDK release guide](https://github.com/Valen-Team/valen-sdk-js/blob/main/RELEASING.md).
