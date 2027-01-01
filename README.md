@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>English</strong> · <a href="README_zh.md">简体中文</a><br>
-  <a href="https://github.com/Valen-Team/Valen">Valen</a> · <a href="https://valen-team.github.io/">Try Valen</a> · <a href="https://valen-team.github.io/docs/">Documentation</a> · <a href="https://huggingface.co/Valen-Team">Models</a>
+  <a href="https://github.com/Valen-Team/Valen">Valen</a> · <a href="https://valen-team.github.io/valen/">Try Valen</a> · <a href="https://valen-team.github.io/valen/docs/">Documentation</a> · <a href="https://huggingface.co/Valen-Team">Models</a>
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@ See the [complete behavior and timeout contract](contracts/README.md), [runnable
 
 ## Complete application tutorials
 
-Complete workflows are maintained in the [official Cookbook](https://valen-team.github.io/cookbook/): [ticket routing](https://valen-team.github.io/cookbook/ticket-routing/), [when no option fits](https://valen-team.github.io/cookbook/unknown-categories/), [product-image screening](https://valen-team.github.io/cookbook/product-screening/) and [video tagging](https://valen-team.github.io/cookbook/video-tagging/). Code, samples and measured outputs share one source. This repository retains SDK interface and installation examples. `Valen.local` loads ONNX; connect to GGUF services over HTTP. C++ support remains scoped by this repository's reference.
+Complete workflows are maintained in the [official Cookbook](https://valen-team.github.io/valen/cookbook/): [ticket routing](https://valen-team.github.io/valen/cookbook/routing/), [when no option fits](https://valen-team.github.io/valen/cookbook/routing/#unknown), [product-image screening](https://valen-team.github.io/valen/cookbook/images/#products) and [video tagging](https://valen-team.github.io/valen/cookbook/video/). Code, samples and measured outputs share one source. This repository retains SDK interface and installation examples. `Valen.local` loads ONNX; connect to GGUF services over HTTP. C++ support remains scoped by this repository's reference.
 
 
 ## Stable version 0.5.1
@@ -56,7 +56,7 @@ python -m pip install 'valen-sdk[onnx]==0.5.1'
 
 The 0.2.0 [GitHub artifacts](https://github.com/Valen-Team/valen-sdk-python/releases/tag/v0.2.0) remain available. PyPI publication uses GitHub Trusted Publishing without a long-lived PyPI token; see [releasing](RELEASING.md). JavaScript SDK npm availability is tracked separately.
 
-For a first try, use the [web experience or free API](https://valen-team.github.io/). See [version selection](https://valen-team.github.io/docs/valen/choosing/).
+For a first try, use the [web experience or free API](https://valen-team.github.io/valen/). See [version selection](https://valen-team.github.io/valen/docs/models/).
 
 ## Quick start
 
@@ -81,7 +81,7 @@ with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", variant="fp32") as c
     print(result.by_name("cat").probability)
 ```
 
-The first run downloads and caches the selected variant; the full 0.8B FP32 download is about 3.52 GB. Later runs reuse the cache. See the Valen-Decision-1.5 [0.8B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B-ONNX), [2B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B-ONNX), [4B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B-ONNX), [9B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-9B-ONNX) and [27B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B-ONNX) cards for model selection and downloads, and the [ONNX guide](https://valen-team.github.io/docs/valen/onnx/#models-and-variants) for sizes and validation against the native model.
+The first run downloads and caches the selected variant; the full 0.8B FP32 download is about 3.52 GB. Later runs reuse the cache. See the Valen-Decision-1.5 [0.8B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B-ONNX), [2B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B-ONNX), [4B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B-ONNX), [9B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-9B-ONNX) and [27B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B-ONNX) cards for downloads and the [model selection guide](https://valen-team.github.io/valen/docs/models/) for help choosing a model.
 
 To install the SDK directly in your own project:
 
@@ -91,7 +91,7 @@ python -m pip install "valen-sdk[onnx]==0.5.1"
 
 ## Images and video
 
-Minimal local media interface examples remain in `examples/`. Complete inputs, dependencies, commands, outputs and uncertainty handling live in [product screening](https://valen-team.github.io/cookbook/product-screening/), [video tagging](https://valen-team.github.io/cookbook/video-tagging/) and [direct-video basics](https://valen-team.github.io/cookbook/local-inference/). Shared `Valen/assets/cookbook/` URLs remain stable.
+Minimal local media interface examples remain in `examples/`. Complete inputs, dependencies, commands, outputs and uncertainty handling live in [product screening](https://valen-team.github.io/valen/cookbook/images/#products), [video tagging](https://valen-team.github.io/valen/cookbook/video/) and [direct-video basics](https://valen-team.github.io/valen/cookbook/inference/#local). Shared `Valen/assets/cookbook/` URLs remain stable.
 
 ## Local HTTP service
 
@@ -160,7 +160,7 @@ with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", variant="fp32") as c
     print(result.nouls["full"].noul)
 ```
 
-Decisions requests use `{"name": "mug", "type": "bbox", "instructions": "The blue mug.", "image": 0}` and return `BboxAnswer` through `result.by_name("mug")`. `image` is the zero-based index of the image to search. See [bbox questions](https://valen-team.github.io/docs/valen/onnx/#bbox-questions) for measured output.
+Decisions requests use `{"name": "mug", "type": "bbox", "instructions": "The blue mug.", "image": 0}` and return `BboxAnswer` through `result.by_name("mug")`. `image` is the zero-based index of the image to search. See the [localization example](https://valen-team.github.io/valen/docs/locate/) for how to read the coordinates.
 
 ## Compare with an LLM
 
@@ -242,8 +242,8 @@ One local client executes requests serially. `predict` accepts raw requests and 
 
 ## More
 
-[JavaScript / browser SDK](https://github.com/valen-team/valen-sdk-js) · [C++ text integration](https://github.com/valen-team/valen-sdk-cpp) · [Free API documentation](https://valen-team.github.io/docs/valen/api/) · [Agent skill](https://github.com/Valen-Team/skills) · [llms.txt](https://valen-team.github.io/llms.txt)
+[JavaScript / browser SDK](https://github.com/valen-team/valen-sdk-js) · [C++ text integration](https://github.com/valen-team/valen-sdk-cpp) · [Free API documentation](https://valen-team.github.io/valen/docs/api/) · [Agent skill](https://github.com/Valen-Team/skills) · [llms.txt](https://valen-team.github.io/llms.txt)
 
 Apache-2.0. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-User guides are maintained only on the website: [Documentation](https://valen-team.github.io/docs/) · [Fine-tuning](https://valen-team.github.io/docs/valen/training/) · [Probabilities](https://valen-team.github.io/docs/valen/probabilities/) · [Cookbook](https://valen-team.github.io/cookbook/).
+User guides are maintained only on the website: [Documentation](https://valen-team.github.io/valen/docs/) · [Fine-tuning](https://valen-team.github.io/valen/docs/training/) · [Probabilities](https://valen-team.github.io/valen/docs/probabilities/) · [Cookbook](https://valen-team.github.io/valen/cookbook/).

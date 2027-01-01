@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong><br>
-  <a href="https://github.com/Valen-Team/Valen">Valen 主仓库</a> · <a href="https://valen-team.github.io/zh-Hans/">在线体验</a> · <a href="https://valen-team.github.io/zh-Hans/docs/">文档</a> · <a href="https://huggingface.co/Valen-Team">模型</a>
+  <a href="https://github.com/Valen-Team/Valen">Valen 主仓库</a> · <a href="https://valen-team.github.io/zh-Hans/valen/">在线体验</a> · <a href="https://valen-team.github.io/zh-Hans/valen/docs/">文档</a> · <a href="https://huggingface.co/Valen-Team">模型</a>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 ## 完整应用教程
 
-完整业务流程只在[官网 Cookbook](https://valen-team.github.io/zh-Hans/cookbook/)维护：[工单分流](https://valen-team.github.io/zh-Hans/cookbook/ticket-routing/)、[候选项都不对](https://valen-team.github.io/zh-Hans/cookbook/unknown-categories/)、[商品图片筛选](https://valen-team.github.io/zh-Hans/cookbook/product-screening/)、[短视频标注](https://valen-team.github.io/zh-Hans/cookbook/video-tagging/)。代码、样例和实测结果来自同一维护源。本仓库保留 SDK 接口与安装示例；`Valen.local` 是 ONNX 路径，GGUF 服务使用远程 HTTP 客户端。C++ 集成的支持范围以本仓库说明为准。
+完整业务流程只在[官网 Cookbook](https://valen-team.github.io/zh-Hans/valen/cookbook/)维护：[工单分流](https://valen-team.github.io/zh-Hans/valen/cookbook/routing/)、[候选项都不对](https://valen-team.github.io/zh-Hans/valen/cookbook/routing/#unknown)、[商品图片筛选](https://valen-team.github.io/zh-Hans/valen/cookbook/images/#products)、[短视频标注](https://valen-team.github.io/zh-Hans/valen/cookbook/video/)。代码、样例和实测结果来自同一维护源。本仓库保留 SDK 接口与安装示例；`Valen.local` 是 ONNX 路径，GGUF 服务使用远程 HTTP 客户端。C++ 集成的支持范围以本仓库说明为准。
 
 
 ## 稳定版本 0.5.1
@@ -35,7 +35,7 @@ python -m pip install 'valen-sdk[onnx]==0.5.1'
 
 0.2.0 的 [GitHub 发布包](https://github.com/Valen-Team/valen-sdk-python/releases/tag/v0.2.0)继续保留。PyPI 通过 GitHub Trusted Publishing 发布，无需长期 PyPI token；见[发布说明](RELEASING.md)。JavaScript SDK 的 npm 发布状态单独管理。
 
-首次体验优先使用[网页或免费 API](https://valen-team.github.io/)。完整[版本选择](https://valen-team.github.io/zh-Hans/docs/valen/choosing/)。
+首次体验优先使用[网页或免费 API](https://valen-team.github.io/zh-Hans/valen/)。完整[版本选择](https://valen-team.github.io/zh-Hans/valen/docs/models/)。
 
 ## 快速开始
 
@@ -60,7 +60,7 @@ with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", variant="fp32") as c
     print(result.by_name("cat").probability)
 ```
 
-首次使用会下载所选模型变体并缓存；0.8B FP32 完整下载约 3.52 GB。后续运行复用缓存。模型选择和下载量见 Valen-Decision-1.5 的 [0.8B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B-ONNX)、[2B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B-ONNX)、[4B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B-ONNX)、[9B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-9B-ONNX)、[27B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B-ONNX) 模型卡，各变体体积及与原生模型的对比见 [ONNX 指南](https://valen-team.github.io/zh-Hans/docs/valen/onnx/#模型与变体)。
+首次使用会下载所选模型变体并缓存；0.8B FP32 完整下载约 3.52 GB。后续运行复用缓存。模型选择和下载量见 Valen-Decision-1.5 的 [0.8B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-0.8B-ONNX)、[2B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-2B-ONNX)、[4B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-4B-ONNX)、[9B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-9B-ONNX)、[27B](https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B-ONNX) 模型卡。选型见[模型选择指南](https://valen-team.github.io/zh-Hans/valen/docs/models/)。
 
 在自己的项目中，可直接安装 SDK：
 
@@ -70,7 +70,7 @@ python -m pip install "valen-sdk[onnx]==0.5.1"
 
 ## 图片和视频
 
-本地媒体接口的最短示例保留在 `examples/`；完整输入、依赖、运行命令、结果与不确定性处理统一见[图片筛选](https://valen-team.github.io/zh-Hans/cookbook/product-screening/)、[短视频标注](https://valen-team.github.io/zh-Hans/cookbook/video-tagging/)和[直接视频基础](https://valen-team.github.io/zh-Hans/cookbook/local-inference/)。共享素材 `Valen/assets/cookbook/` 的 URL 保持不变。
+本地媒体接口的最短示例保留在 `examples/`；完整输入、依赖、运行命令、结果与不确定性处理统一见[图片筛选](https://valen-team.github.io/zh-Hans/valen/cookbook/images/#products)、[短视频标注](https://valen-team.github.io/zh-Hans/valen/cookbook/video/)和[直接视频基础](https://valen-team.github.io/zh-Hans/valen/cookbook/inference/#local)。共享素材 `Valen/assets/cookbook/` 的 URL 保持不变。
 
 ## 本地 HTTP 服务
 
@@ -139,7 +139,7 @@ with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", variant="fp32") as c
     print(result.nouls["full"].noul)
 ```
 
-Decisions 请求使用 `{"name": "mug", "type": "bbox", "instructions": "The blue mug.", "image": 0}`，通过 `result.by_name("mug")` 取得 `BboxAnswer`。`image` 是待定位图片从 0 开始的序号。实测输出见 [Bbox 问题](https://valen-team.github.io/zh-Hans/docs/valen/onnx/#bbox-问题)。
+Decisions 请求使用 `{"name": "mug", "type": "bbox", "instructions": "The blue mug.", "image": 0}`，通过 `result.by_name("mug")` 取得 `BboxAnswer`。`image` 是待定位图片从 0 开始的序号。坐标解读见[定位示例](https://valen-team.github.io/zh-Hans/valen/docs/locate/)。
 
 ## 与大模型对比
 
@@ -221,11 +221,11 @@ with Valen.local("Valen-Team/Valen-Decision-1.5-0.8B-ONNX", local_files_only=Tru
 
 ## 更多
 
-[JavaScript / 浏览器 SDK](https://github.com/valen-team/valen-sdk-js) · [C++ 文本集成示例](https://github.com/valen-team/valen-sdk-cpp) · [免费 API 文档](https://valen-team.github.io/docs/valen/api/) · [Agent skill](https://github.com/Valen-Team/skills) · [llms.txt](https://valen-team.github.io/zh-Hans/llms.txt)
+[JavaScript / 浏览器 SDK](https://github.com/valen-team/valen-sdk-js) · [C++ 文本集成示例](https://github.com/valen-team/valen-sdk-cpp) · [免费 API 文档](https://valen-team.github.io/zh-Hans/valen/docs/api/) · [Agent skill](https://github.com/Valen-Team/skills) · [llms.txt](https://valen-team.github.io/zh-Hans/llms.txt)
 
 Apache-2.0。见 [LICENSE](LICENSE) 和 [第三方许可](THIRD_PARTY_NOTICES.md)。
 
-用户指南唯一维护在官网：[Documentation](https://valen-team.github.io/zh-Hans/docs/) · [Fine-tuning](https://valen-team.github.io/zh-Hans/docs/valen/training/) · [Probabilities](https://valen-team.github.io/zh-Hans/docs/valen/probabilities/) · [Cookbook](https://valen-team.github.io/zh-Hans/cookbook/).
+用户指南唯一维护在官网：[Documentation](https://valen-team.github.io/zh-Hans/valen/docs/) · [Fine-tuning](https://valen-team.github.io/zh-Hans/valen/docs/training/) · [Probabilities](https://valen-team.github.io/zh-Hans/valen/docs/probabilities/) · [Cookbook](https://valen-team.github.io/zh-Hans/valen/cookbook/).
 
 ## 可靠性与升级说明
 
